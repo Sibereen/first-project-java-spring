@@ -1,133 +1,87 @@
-# Task 1 — Spring Boot Greeting and MVC Application
-
-A beginner Spring Boot web application created for Exercise 16, Task 1. This project introduces Spring Boot, a first controller, HTTP requests, the `@ResponseBody` annotation, and a simple server-rendered page using Spring MVC and Thymeleaf.
-
-> **Platform:** Windows 10/11. The instructions and terminal commands in this README are written for Windows PowerShell and IntelliJ IDEA on Windows.
-
-## Project goals
-
-- Create a Spring Boot project with Maven and Java.
-- Build and run the application on Windows.
-- Create a controller that handles a browser `GET` request.
-- Understand how `@ResponseBody` writes a method's return value to the HTTP response body.
-- Render a Thymeleaf page using a model attribute.
-- Serve a static image from the application's resources.
-
-## Technologies
-
-- Java (use the version configured in the project)
-- Spring Boot
-- Maven
-- Spring Web
-- Thymeleaf
-- Lombok (if included in the project's Maven dependencies)
-
-## Application features
-
-### 1. Plain-text controller response
-
-The first controller endpoint returns a greeting directly in the HTTP response body using `@ResponseBody` (or an equivalent `@RestController` method).
-
-With the application running, open this address in a Windows web browser:
-
+Task 1 — Spring Boot Greeting and MVC Application
+A beginner Spring Boot web application created for Exercise 16, Task 1. It demonstrates a first Spring controller, a plain-text HTTP response using `@ResponseBody`, and a server-rendered greeting page using Spring MVC and Thymeleaf.
+> \*\*Platform:\*\* Windows 10/11. The setup and commands below are for Windows PowerShell and IntelliJ IDEA on Windows.
+Application description
+This application demonstrates two browser use cases:
+Plain response: the root endpoint (`GET /`) returns a greeting directly in the HTTP response body. The controller uses `@ResponseBody` so Spring writes the returned text to the response instead of looking for a template.
+Greeting view: the `/greeting` endpoint adds a `name` value to the Spring MVC `Model` and returns the `greeting` view. Thymeleaf renders `greeting.html`, which displays the greeting, a short paragraph, and the Vistula University image.
+Try the application in a browser
+With the application running, open:
 ```text
 http://localhost:8080/
-```
-
-The exercise example displays:
-
-```text
-Hello Vistula, in my first Spring controller.
-```
-
-### 2. Thymeleaf greeting page
-
-The controller also provides a page endpoint that adds a `name` value to the Spring MVC `Model` and returns the `greeting` view. The page is rendered from `greeting.html` in the Thymeleaf templates directory.
-
-Open:
-
-```text
 http://localhost:8080/greeting
-```
-
-You can provide a name with a query parameter:
-
-```text
 http://localhost:8080/greeting?name=Alex
 ```
-
-The page uses the supplied name (or the controller's default value) and displays a static image stored in the application's resources.
-
-## Project structure
-
-The exact Java package name depends on the Spring Initializr metadata used when the project was created. The important Windows resource locations are:
-
+The first URL displays the plain-text controller response. The second and third display the Thymeleaf greeting page; the query parameter supplies the name.
+Technologies used
+Java (use the JDK version configured in `pom.xml`)
+Spring Boot
+Spring Web / Spring MVC
+Thymeleaf
+Maven and the Maven Wrapper
+IntelliJ IDEA (Windows)
+Lombok may be present in the generated Maven dependencies, depending on the project configuration.
+Screenshots — application in action
+The following screenshots show the project running and its use cases. They are stored in the repository under `screenshots\\` and are displayed here directly in the GitHub README.
+1. IntelliJ IDEA project, Thymeleaf template, and running Spring Boot application
+![IntelliJ IDEA showing greeting.html and the running Spring Boot application](screenshots/01-intellij-template-and-running-app.jpg)
+2. Plain-text response from the first controller (`GET /`)
+![Browser displaying the plain-text Spring controller greeting](screenshots/02-browser-plain-response.jpg)
+3. Thymeleaf greeting page with the Vistula University image (`GET /greeting`)
+![Browser displaying the rendered Thymeleaf greeting page and Vistula image](screenshots/03-browser-thymeleaf-greeting-and-vistula-logo.jpg)
+Project structure
+The main folders are organised as follows (the exact Java package name follows the project metadata):
 ```text
-project-root\
+project-root\\
+├── README.md
 ├── pom.xml
 ├── mvnw.cmd
-└── src\
-    └── main\
-        ├── java\
-        │   └── <base-package>\
+└── src\\
+    └── main\\
+        ├── java\\
+        │   └── <base-package>\\
         │       ├── <application-main-class>.java
-        │       └── controller\
+        │       └── controller\\
         │           └── HelloController.java
-        └── resources\
-            ├── static\
-            │   └── images\
-            │       └── vistula.png
-            └── templates\
+        └── resources\\
+            ├── static\\
+            │   └── images\\
+            │       └── VistulaUniversity-logo.jpg
+            └── templates\\
                 └── greeting.html
 ```
-
-If your controller, image, or package has a different name or location in your local project, keep the README and code paths consistent with the actual files in the repository.
-
-## Requirements for Windows
-
-- Windows 10 or Windows 11.
-- A JDK compatible with the Java version configured in `pom.xml`.
-- IntelliJ IDEA (recommended for this exercise).
-- Git for Windows (only if you plan to publish the project on GitHub).
-
-To check whether Java is available, open **Windows PowerShell** and run:
-
+The screenshot of the project shows the image file and the Thymeleaf template. Keep the name used in the `<img>` element consistent with the actual image filename in `src\\main\\resources\\static\\images\\`.
+Requirements — Windows
+Windows 10 or Windows 11
+A JDK compatible with the Java version in `pom.xml`
+IntelliJ IDEA
+Git for Windows (to publish the project on GitHub)
+Check Java from Windows PowerShell:
 ```powershell
 java -version
 ```
-
-## Run the application on Windows
-
-### Option A — IntelliJ IDEA
-
-1. Open the project folder in IntelliJ IDEA.
-2. Allow IntelliJ IDEA to import the Maven project and download its dependencies.
-3. If dependencies do not load, right-click `pom.xml` in the Project panel and select **Maven → Reload Project**.
-4. Open the class annotated with `@SpringBootApplication`.
-5. Click the green Run icon next to the class or its `main` method.
-6. Wait until the Run console reports that the application has started.
-7. Open `http://localhost:8080/` or `http://localhost:8080/greeting` in your Windows browser.
-
-### Option B — Windows PowerShell
-
-1. Open the project folder in File Explorer.
-2. Open that folder in Windows PowerShell (for example, use the File Explorer address bar, type `powershell`, and press Enter).
-3. Run the Maven Wrapper command from the project root:
-
+Run the application on Windows
+Option A — IntelliJ IDEA
+Open the project folder in IntelliJ IDEA.
+Allow IntelliJ IDEA to import the Maven project and download dependencies.
+If dependencies do not load, right-click `pom.xml` in the Project panel and choose Maven → Reload Project.
+Open the class annotated with `@SpringBootApplication`.
+Click the green Run icon next to the class or its `main` method.
+Wait for the Run console to report that the application has started.
+Open `http://localhost:8080/` or `http://localhost:8080/greeting` in a Windows browser.
+Option B — Windows PowerShell
+Open the project folder in File Explorer.
+Open Windows PowerShell in that folder (for example, type `powershell` in File Explorer's address bar and press Enter).
+Run:
 ```powershell
-.\mvnw.cmd spring-boot:run
+.\\mvnw.cmd spring-boot:run
 ```
-
-To stop the application, press `Ctrl + C` in PowerShell or use the Stop control in IntelliJ IDEA.
-
-## Notes
-
-- The application listens on port `8080` unless the port is changed in its configuration.
-- `@ResponseBody` tells Spring to write the method's return value to the HTTP response body instead of resolving it as a view name.
-- Returning `"greeting"` from a `@Controller` method resolves the Thymeleaf template named `greeting.html` when the required model and view configuration is present.
-- Static resources are served from `src\main\resources\static\`.
-- The Thymeleaf page belongs in `src\main\resources\templates\`.
-
-## Exercise reference
-
-Exercise 16, Task 1: create a Spring Boot project, implement the first controller and HTTP request, use `@ResponseBody`, and extend the application with a Thymeleaf greeting view and an image.
+To stop the application, press `Ctrl + C` in PowerShell or click Stop in IntelliJ IDEA.
+Concepts demonstrated
+`@Controller` marks a class as a Spring MVC controller.
+`@ResponseBody` writes a method's return value directly to the HTTP response body.
+`Model` passes values from the controller to the view.
+Returning `"greeting"` resolves the Thymeleaf template `greeting.html` when the controller is configured to return a view.
+Static images are served from `src\\main\\resources\\static\\`.
+Exercise reference
+Exercise 16, Task 1: create a Spring Boot project, implement the first controller and HTTP request, use `@ResponseBody`, and extend the application with a Thymeleaf greeting page and an image.
